@@ -117,3 +117,18 @@ değişmemiştir.
 Bu çalışma, yalnızca toplam kayıt sayısını karşılaştırmanın
 "bütün spor etkinliklerine katılma" koşulunu doğrulamak
 için yeterli olmadığını göstermiştir.
+## Ödev 3 - Kampüs Kafe
+
+Tarih: 29.11.2026
+Kullanılan yapay zekâ: ChatGPT
+
+- PostgreSQL sunucusunun başlatılmasında yardım aldım.
+- SQL sorgularının hazırlanmasında destek aldım.
+- NULL deneylerinin sonuçlarını yorumladım.
+- UPDATE, INSERT ve ROLLBACK işlemlerini test ettim.
+- Türkçe karakter sorununu çözmek için yardım aldım.
+- SQL çıktı dosyalarını oluşturup kontrol ettim.
+- PDF raporunun hazırlanmasında destek aldım.
+
+SQL komutlarını kendi bilgisayarımda çalıştırarak
+sonuçlarını kontrol ettim.
