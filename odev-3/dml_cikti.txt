@@ -1,0 +1,64 @@
+\set VERBOSITY verbose
+
+BEGIN;
+BEGIN
+
+-- DML 1: Fiyat artisi
+
+SELECT name, price FROM product
+WHERE category = U&'S\0131cak \0130\00E7ecek';
+     name     | price 
+--------------+-------
+ Ã‡ay          | 20.00
+ TÃ¼rk Kahvesi | 35.00
+ Latte        | 60.00
+(3 satýr)
+
+
+UPDATE product
+SET price = price + 5
+WHERE category = U&'S\0131cak \0130\00E7ecek';
+UPDATE 3
+
+SELECT name, price FROM product
+WHERE category = U&'S\0131cak \0130\00E7ecek';
+     name     | price 
+--------------+-------
+ Ã‡ay          | 25.00
+ TÃ¼rk Kahvesi | 40.00
+ Latte        | 65.00
+(3 satýr)
+
+
+-- DML 2: Foreign key ihlali
+
+INSERT INTO order_item (order_id, product_id, quantity)
+VALUES (1, 999, 1);
+psql:odev-3/dml.sql:20: ERROR:  23503: insert or update on table "order_item" violates foreign key constraint "order_item_product_id_fkey"
+AYRINTI:  Key (product_id)=(999) is not present in table "product".
+ÞEMA ADI:  public
+TABLO ADI:  order_item
+KISITLAMA ADI:  order_item_product_id_fkey
+YER:  ri_ReportViolation, ri_triggers.c:2783
+
+ROLLBACK;
+ROLLBACK
+
+-- Geri alma kontrolu
+
+SELECT name, price FROM product
+WHERE category = U&'S\0131cak \0130\00E7ecek';
+     name     | price 
+--------------+-------
+ Ã‡ay          | 20.00
+ TÃ¼rk Kahvesi | 35.00
+ Latte        | 60.00
+(3 satýr)
+
+
+SELECT COUNT(*) FROM order_item;
+ count 
+-------
+    25
+(1 satýr)
+
